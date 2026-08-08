@@ -6,7 +6,12 @@
 2. このレポジトリをクローンする
 3. `uv venv`を実行する
 4. `uv sync`を実行し、ライブラリをインストールする
-5. `uv run src/main.py`を実行し起動する
+5. .envに以下のテキストを書き込む（ファイルを作る）
+```
+TOKEN=DiscordBotのToken
+OWNER_ID=DiscordBotのオーナーID
+```
+6. `uv run src/main.py`を実行し起動する
 
 # コマンド一覧
 - `/register` 監視するサイトを登録します
