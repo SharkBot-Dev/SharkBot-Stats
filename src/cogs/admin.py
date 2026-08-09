@@ -19,7 +19,7 @@ class AdminCog(commands.Cog):
         self.bot.status_text = status_text
         await self.bot.change_presence(activity=discord.CustomActivity(name=self.bot.status_text))
 
-        await interaction.followup.send(embed=discord.Embed(title="ステータスを変更しました。", description=status_text, color=self.bot.success_color))
+        await interaction.followup.send(embed=discord.Embed(title="✅ステータスを変更しました。", description=status_text, color=self.bot.success_color))
 
 async def setup(bot):
     await bot.add_cog(AdminCog(bot))

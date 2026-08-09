@@ -44,14 +44,14 @@ class StatsCog(commands.Cog):
 
             embeds.append(embed)
         else:
-            embed = discord.Embed(title="サイトのステータス", color=self.bot.success_color)
+            embed = discord.Embed(title="✅サイトのステータス", color=self.bot.success_color)
 
             embed.set_footer(text="🛠️/registerコマンドで登録できます。")
 
             embeds.append(embed)
 
         cpu_usage, memory, disk = await self.get_system_status()
-        server_stats_embed = discord.Embed(title="サーバーのステータス", color=self.bot.success_color, timestamp=datetime.datetime.now())
+        server_stats_embed = discord.Embed(title="✅サーバーのステータス", color=self.bot.success_color, timestamp=datetime.datetime.now())
         server_stats_embed.add_field(
             name="CPU 使用率",
             value=f"{cpu_usage}%\n{self.create_bar(cpu_usage)}",

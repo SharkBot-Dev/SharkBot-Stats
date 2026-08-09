@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS watch_sites_role_mention (
         await self.load_extension("cogs.check")
         await self.load_extension("cogs.register")
         await self.load_extension("cogs.stats")
+        await self.load_extension("cogs.ping")
         await self.load_extension("cogs.admin")
 
         # 追加のcogをロード
@@ -90,7 +91,7 @@ CREATE TABLE IF NOT EXISTS watch_sites_role_mention (
             await self.load_extension("cogs.debug")
 
         # スラッシュコマンドの同期
-        if os.environ.get('TREE_SYNC', 1) == 1:
+        if os.environ.get('TREE_SYNC', 1) == "1":
             await self.tree.sync()
             print("スラッシュコマンドを同期しました。")
 
