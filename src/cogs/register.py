@@ -9,6 +9,7 @@ class RegisterCog(commands.Cog):
         self.bot = bot
 
     @app_commands.command(name="register", description="[管理者] ステータスをチェックするサイトを登録します。")
+    @app_commands.default_permissions(administrator=True)
     async def register(self, interaction: discord.Interaction, site_url: str):
         await interaction.response.defer()
 
