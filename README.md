@@ -24,3 +24,5 @@ OWNER_ID=DiscordBotのオーナーID
 # .envの設定一覧
 .envに設定を記述することで簡単にBotの動作を変更できます。
 - `MAX_GUILD_SITES_COUNT` サーバーごとにサイトを登録できる最大数を指定します。
+- `DEBUG` デバッグモードを有効にし、Cogのリロードなどが行えるようになります。
+- `MORE_COGS` 追加でロードするCogを`,`で区切って指定します。(例: `cogs.test, cogs.hello`)
