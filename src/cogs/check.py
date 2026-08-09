@@ -65,7 +65,10 @@ class CheckCog(commands.Cog):
         await self.bot.cursor.execute("SELECT guild_id, url, last_stats FROM watch_sites") 
         rows = await self.bot.cursor.fetchall()
         for r in rows:
-            asyncio.create_task(self.check_sites_task(r))
+            try:
+                asyncio.create_task(self.check_sites_task(r))
+            except:
+                continue
 
     @tasks.loop(seconds=10)
     async def check_status_loop(self):

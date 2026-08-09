@@ -12,6 +12,12 @@ class RegisterCog(commands.Cog):
     async def register(self, interaction: discord.Interaction, site_url: str):
         await interaction.response.defer()
 
+        await self.bot.cursor.execute("SELECT guild_id, url, last_stats FROM watch_sites WHERE guild_id = ?", (str(interaction.guild_id),))
+        rows = await self.bot.cursor.fetchall()
+        if len(rows) + 1 > self.bot.max_guild_sites_count:
+            await interaction.followup.send(embed=discord.Embed(color=self.bot.error_color, title="これ以上登録できません。", description=f"{self.bot.max_guild_sites_count}まで登録できます。\n`/unregister`で不要な登録を削除できます。"))
+            return
+
         await self.bot.cursor.execute(
             "INSERT INTO watch_sites (guild_id, url, last_stats) VALUES (?, ?, ?)",
             (str(interaction.guild_id), site_url, "unknown",)

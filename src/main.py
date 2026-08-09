@@ -21,6 +21,7 @@ class SharkBotStats(commands.Bot):
         self.cursor: aiosqlite.Cursor = None
 
         self.status_text: str = "起動中.."
+        self.max_guild_sites_count = int(os.environ.get('MAX_GUILD_SITES_COUNT', '10'))
 
         self.success_color: discord.Color = discord.Color.green()
         self.error_color: discord.Color = discord.Color.red()
@@ -64,7 +65,9 @@ CREATE TABLE IF NOT EXISTS watch_sites_role_mention (
         await self.load_extension("cogs.stats")
         await self.load_extension("cogs.admin")
 
-        # await self.tree.sync()
+        if os.environ.get('TREE_SYNC', 1) == 1:
+            await self.tree.sync()
+            print("スラッシュコマンドを同期しました。")
 
 bot = SharkBotStats()
 
